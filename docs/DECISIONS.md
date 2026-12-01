@@ -203,3 +203,7 @@ Verified with a real key (Basic auth, key as username, empty password). Recorded
 - **Inline sources:** an adapter with `inlineDetails` (Adzuna) returns the whole record in the search; `fetchPage` stores it as `raw_json` and `processJob` uses it, so there is no per-advert request and the Reed request budget does not apply (all of a page's new jobs are processed). Budgets are per source: Reed from its usage counter, others from `source_calls` for the day and run.
 - **Cross-source duplicates:** Adzuna carries only an excerpt, so its text never matches a full Reed advert at the 0.92 bar. When either posting comes from an inline source, `isExcerptDuplicate` applies instead: titles match, same city, and either the same employer (normalised: "Acme Recruitment Ltd" = "acme recruitment") or text similarity ≥ `dedupe.excerptSimilarity` (0.7). The fuller posting (Reed) becomes the group's canonical one.
 - **Known limitation:** the AI assesses an excerpt for an Adzuna-only job, so its summary and extracted facts are thinner (the advert link goes to Adzuna). `not_remote` filtering for the location-free "Remote" search will drop most Adzuna remote hits whose excerpt does not say "remote".
+
+## 2026-12-01 — Automated scans paused
+
+At the owner's request, the hourly cron trigger is removed (`"crons": []` in `apps/worker/wrangler.jsonc`), so no scheduled scans or stale-run recovery happen. Manual runs from the dashboard ("Run now") still work. To resume, restore `"crons": ["0 * * * *"]` and deploy.

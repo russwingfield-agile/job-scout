@@ -10,7 +10,9 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  "triggers": { "crons": ["0 * * * *"] },
+  // Automated scans paused (2026-12-01). To resume, restore ["0 * * * *"] and deploy.
+  // An empty list (not a missing key) is what makes wrangler remove the existing cron.
+  "triggers": { "crons": [] },
   "d1_databases": [
     {
       "binding": "DB",
